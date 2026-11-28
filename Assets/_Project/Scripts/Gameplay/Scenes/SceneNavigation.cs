@@ -16,7 +16,8 @@ namespace ArenaSurvival.Gameplay.Scenes
         private void Start()
         {
             if (gameObject.scene.name != menuScene) return;
-
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
@@ -24,15 +25,12 @@ namespace ArenaSurvival.Gameplay.Scenes
         private void Update()
         {
             if (!listenForMenuKey || gameObject.scene.name != arenaScene || !Application.isFocused) return;
-
-            // shortcut: keyboard-only lab; use an Input Action when adding rebinding.
             Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.mKey.wasPressedThisFrame)
-                ReturnToMenu();
+            if (keyboard != null && keyboard.mKey.wasPressedThisFrame) ReturnToMenu();
         }
 
         public void StartGame() => LoadScene(arenaScene);
-
+        public void RestartArena() => LoadScene(arenaScene);
         public void ReturnToMenu() => LoadScene(menuScene);
 
         private void LoadScene(string sceneName)

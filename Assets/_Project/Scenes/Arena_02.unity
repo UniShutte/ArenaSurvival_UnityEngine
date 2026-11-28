@@ -1506,9 +1506,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6992676110173642761, guid: e01f9869ea22ffc4f88231eb8589bf19, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2047533485}
-    - targetCorrespondingSourceObject: {fileID: 6992676110173642761, guid: e01f9869ea22ffc4f88231eb8589bf19, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2047533486}
   m_SourcePrefab: {fileID: 100100000, guid: e01f9869ea22ffc4f88231eb8589bf19, type: 3}
 --- !u!1 &1068926024
 GameObject:
@@ -3033,28 +3030,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1.0000001, z: 1.0000001}
   m_Center: {x: 0, y: 0.00000011920929, z: 0.0000019073486}
---- !u!95 &2047533486
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2047533481}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 2ff6158c6ebcd0f44b573f9978e4e4b9, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &2078097198
 PrefabInstance:
   m_ObjectHideFlags: 0

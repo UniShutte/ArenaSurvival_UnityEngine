@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f641ff9ea35ed384f92efafa36dbb165, type: 3}
+  m_Name: WD_Lab9Pistol
+  m_EditorClassIdentifier: ArenaSurvival.Lab9::ArenaSurvival.Lab9.ArenaWeaponData
+  displayName: Pistol
+  magazineSize: 12
+  startingReserve: 36
+  roundsPerMinute: 130
+  automatic: 0
+  damage: 15
+  pellets: 1
+  spreadDegrees: 0
+  reloadSeconds: 1.2
+  projectileSpeed: 45
+  projectilePrefab: {fileID: 7453079437507896998, guid: 40e32331bab14a8469b5151a269a2c12, type: 3}

@@ -2,143 +2,67 @@ using UnityEngine;
 
 namespace ArenaSurvival.Player
 {
-    /// <summary>
-    /// Управляет обзором от первого лица.
-    ///
-    /// Player вращается только вокруг вертикальной оси Y.
-    /// Камера вращается только вверх и вниз по оси X.
-    /// </summary>
     [RequireComponent(typeof(PlayerInputReader))]
     public sealed class PlayerLook : MonoBehaviour
     {
-        [Header("References")]
-        [SerializeField]
-        private Transform cameraTransform;
-
-        [Header("Look Settings")]
-        [SerializeField, Min(0f)]
-        private float mouseSensitivity = 0.08f;
-
-        [SerializeField, Range(0f, 89f)]
-        private float verticalLookLimit = 85f;
+        [SerializeField] private Transform cameraTransform;
+        [SerializeField, Min(0f)] private float mouseSensitivity = 0.08f;
+        [SerializeField, Range(0f, 89f)] private float verticalLookLimit = 85f;
+        [SerializeField] private bool useArenaPause;
 
         private PlayerInputReader inputReader;
         private float cameraPitch;
-        private bool isCursorLocked;
 
         private void Awake()
         {
-            inputReader =
-                GetComponent<PlayerInputReader>();
-
-            if (cameraTransform == null)
+            inputReader = GetComponent<PlayerInputReader>();
+            if (cameraTransform == null && !useArenaPause)
             {
-                Camera childCamera =
-                    GetComponentInChildren<Camera>();
-
-                if (childCamera != null)
-                {
-                    cameraTransform =
-                        childCamera.transform;
-                }
+                Camera existing = GetComponentInChildren<Camera>();
+                if (existing != null) cameraTransform = existing.transform;
             }
-
-            if (cameraTransform == null)
+            if (cameraTransform == null || cameraTransform == transform ||
+                !cameraTransform.IsChildOf(transform) || (useArenaPause && cameraTransform.TryGetComponent<Camera>(out _)))
             {
-                Debug.LogError(
-                    "PlayerLook: камера Player не назначена.",
-                    this);
-
+                Debug.LogError("PlayerLook: Camera Transform must be the child AimTarget, not PlayerCamera.", this);
                 enabled = false;
                 return;
             }
 
-            LockCursor();
+            SetCursorLocked(true);
         }
 
         private void Update()
         {
-            UpdateCursorState();
-
-            if (!isCursorLocked)
+            if (!Application.isFocused || Time.timeScale <= 0f) return;
+            if (!useArenaPause && inputReader.WasCursorReleasePressed())
             {
+                SetCursorLocked(false);
+                return;
+            }
+            if (Cursor.lockState != CursorLockMode.Locked)
+            {
+                if (inputReader.WasPrimaryButtonPressed()) SetCursorLocked(true);
                 return;
             }
 
-            Vector2 lookDelta =
-                inputReader.ReadLookDelta();
-
-            float yaw =
-                lookDelta.x * mouseSensitivity;
-
-            float pitchDelta =
-                lookDelta.y * mouseSensitivity;
-
-            // Всё тело поворачивается только влево и вправо.
-            transform.Rotate(
-                Vector3.up * yaw,
-                Space.Self);
-
-            // Камера поворачивается вверх и вниз.
-            cameraPitch -= pitchDelta;
-
-            cameraPitch = Mathf.Clamp(
-                cameraPitch,
-                -verticalLookLimit,
-                verticalLookLimit);
-
-            cameraTransform.localRotation =
-                Quaternion.Euler(
-                    cameraPitch,
-                    0f,
-                    0f);
+            Vector2 delta = inputReader.ReadLookDelta();
+            transform.Rotate(Vector3.up, delta.x * mouseSensitivity, Space.Self);
+            cameraPitch = Mathf.Clamp(cameraPitch - delta.y * mouseSensitivity, -verticalLookLimit, verticalLookLimit);
+            cameraTransform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
         }
 
-        private void UpdateCursorState()
+        private void OnApplicationFocus(bool focused)
         {
-            if (inputReader.WasCursorReleasePressed())
-            {
-                UnlockCursor();
-                return;
-            }
-
-            if (!isCursorLocked &&
-                inputReader.WasPrimaryButtonPressed())
-            {
-                LockCursor();
-            }
+            if (!focused) SetCursorLocked(false);
         }
 
-        private void LockCursor()
+        private void OnDisable() => SetCursorLocked(false);
+
+        private static void SetCursorLocked(bool locked)
         {
-            Cursor.lockState =
-                CursorLockMode.Locked;
-
-            Cursor.visible = false;
-            isCursorLocked = true;
-        }
-
-        private void UnlockCursor()
-        {
-            Cursor.lockState =
-                CursorLockMode.None;
-
-            Cursor.visible = true;
-            isCursorLocked = false;
-        }
-
-        private void OnApplicationFocus(bool hasFocus)
-        {
-            if (!hasFocus)
-            {
-                UnlockCursor();
-            }
-        }
-
-        private void OnDisable()
-        {
-            UnlockCursor();
+            Cursor.lockState = locked ? CursorLockMode.Locked : CursorLockMode.None;
+            Cursor.visible = !locked;
         }
     }
 }
-

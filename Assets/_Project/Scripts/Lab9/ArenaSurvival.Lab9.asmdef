@@ -1,0 +1,10 @@
+{
+    "name": "ArenaSurvival.Lab9",
+    "references": [
+        "ArenaSurvival.Gameplay",
+        "Cinemachine",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI"
+    ]
+}

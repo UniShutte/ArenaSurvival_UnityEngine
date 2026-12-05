@@ -15,7 +15,9 @@ namespace ArenaSurvival.Gameplay.Scenes
 
         private void Start()
         {
-            if (gameObject.scene.name != menuScene) return;
+            if (gameObject.scene.name != menuScene) 
+                return;
+
             Time.timeScale = 1f;
             AudioListener.pause = false;
             Cursor.lockState = CursorLockMode.None;
@@ -35,10 +37,12 @@ namespace ArenaSurvival.Gameplay.Scenes
 
         private void LoadScene(string sceneName)
         {
-            if (isLoading) return;
+            if (isLoading) 
+                return;
+
             if (string.IsNullOrWhiteSpace(sceneName) || !Application.CanStreamedLevelBeLoaded(sceneName))
             {
-                Debug.LogError($"SceneNavigation: cannot load '{sceneName}'. Check its name and the active Build Profile Scene List.", this);
+                Debug.LogError($"SceneNavigation: не удалось загрузить сцену «{sceneName}». Проверьте её имя и список сцен активного Build Profile.", this);
                 return;
             }
 

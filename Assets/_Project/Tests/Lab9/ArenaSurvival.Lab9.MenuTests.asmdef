@@ -1,0 +1,12 @@
+{
+    "name": "ArenaSurvival.Lab9.MenuTests",
+    "references": [
+        "ArenaSurvival.Lab9",
+        "ArenaSurvival.Gameplay",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

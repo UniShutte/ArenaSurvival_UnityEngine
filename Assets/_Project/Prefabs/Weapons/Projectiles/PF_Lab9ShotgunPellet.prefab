@@ -105,5 +105,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: ArenaSurvival.Lab9::ArenaSurvival.Lab9.ArenaProjectile
   radius: 0.016
   lifeSeconds: 1.5
-  impactAudio: {fileID: 0}
+  impactAudio: {fileID: 6491647569564818369, guid: b67932394babe384683debfdae669ec0, type: 3}
   impactParticles: {fileID: 0}

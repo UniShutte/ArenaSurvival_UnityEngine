@@ -8,7 +8,8 @@ namespace ArenaSurvival.Lab9
         [SerializeField, Min(0.01f)] private float radius = 0.035f;
         [SerializeField, Min(0.1f)] private float lifeSeconds = 2f;
         [SerializeField] private AudioSource impactAudio;
-        [SerializeField] private ParticleSystem impactParticles;
+        [SerializeField] private ParticleSystem[] impactVariants;
+        [SerializeField] private LineRenderer tracer;
 
         private Vector3 velocity;
         private int damage;
@@ -23,6 +24,7 @@ namespace ArenaSurvival.Lab9
             damage = hitDamage;
             mask = collisionMask;
             remaining = lifeSeconds;
+            DrawTracer(transform.position, transform.position);
         }
 
         private void FixedUpdate()
@@ -48,11 +50,15 @@ namespace ArenaSurvival.Lab9
                     sound.Play();
                     Destroy(sound.gameObject, sound.clip.length + 0.2f);
                 }
-                if (impactParticles != null)
+                if (impactVariants != null && impactVariants.Length > 0)
                 {
-                    ParticleSystem effect = Instantiate(impactParticles, hit.point + hit.normal * 0.02f,
-                        Quaternion.LookRotation(hit.normal));
-                    effect.Play();
+                    ParticleSystem variant = impactVariants[Random.Range(0, impactVariants.Length)];
+                    if (variant != null)
+                    {
+                        Quaternion orientation = Quaternion.LookRotation(hit.normal) *
+                            Quaternion.AngleAxis(Random.Range(0f, 360f), Vector3.forward);
+                        Instantiate(variant, hit.point + hit.normal * 0.015f, orientation).Play();
+                    }
                 }
 
                 RollingEnemy enemy = hit.collider.GetComponentInParent<RollingEnemy>();
@@ -62,7 +68,16 @@ namespace ArenaSurvival.Lab9
             }
 
             transform.position = start + velocity * stepTime;
+            DrawTracer(transform.position, transform.position -
+                velocity.normalized * Mathf.Min(velocity.magnitude * (lifeSeconds - remaining + stepTime), 1.35f));
             remaining -= stepTime;
+        }
+
+        private void DrawTracer(Vector3 tip, Vector3 tail)
+        {
+            if (tracer == null) return;
+            tracer.SetPosition(0, tip);
+            tracer.SetPosition(1, tail);
         }
     }
 }

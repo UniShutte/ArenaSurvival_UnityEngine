@@ -8,7 +8,10 @@ namespace ArenaSurvival.Lab9
     {
         [SerializeField] private ArenaRound round;
         [SerializeField] private TMP_Text healthText;
+        [SerializeField] private UnityEngine.UI.Image healthFill;
         [SerializeField] private TMP_Text ammoText;
+        [SerializeField] private ArenaWeaponPreview weaponPreview;
+        [SerializeField] private UnityEngine.UI.Image ammoIcon;
         [SerializeField] private TMP_Text objectivesText;
         [SerializeField] private GameObject pausePanel;
         [SerializeField] private GameObject resultPanel;
@@ -42,10 +45,22 @@ namespace ArenaSurvival.Lab9
 
             ArenaHealth health = round.Player.Health;
             ArenaWeapon weapon = round.Weapon;
-            healthText.text = $"Здоровье: {health.Current}/{health.Maximum}";
-            ammoText.text = $"{weapon.WeaponName}  {weapon.Loaded} / {weapon.Reserve}" +
-                (weapon.IsReloading ? "  Перезарядка" : "");
+            healthText.text = $"{health.Current} / {health.Maximum}";
+            if (healthFill != null) healthFill.fillAmount = (float)health.Current / health.Maximum;
+            ammoText.text = $"{weapon.WeaponName}\n<size=155%><b>{weapon.Loaded}</b></size> / {weapon.Reserve}" +
+                (weapon.IsReloading ? "  ·  Перезарядка" : "");
+            ArenaWeaponData active = weapon.ActiveWeapon;
+            if (weaponPreview != null)
+                weaponPreview.Show(weapon.ActiveModel, active != null ? active.weaponIcon : null);
+            SetIcon(ammoIcon, active != null ? active.ammoIcon : null);
             objectivesText.text = $"Враги: {round.RemainingEnemies}\nСигнал: {(round.SignalIsOn ? "включён" : "выключен")}";
+        }
+
+        private static void SetIcon(UnityEngine.UI.Image image, Sprite sprite)
+        {
+            if (image == null) return;
+            image.sprite = sprite;
+            image.enabled = sprite != null;
         }
     }
 }

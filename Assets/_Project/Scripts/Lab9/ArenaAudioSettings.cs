@@ -11,6 +11,7 @@ namespace ArenaSurvival.Lab9
         [SerializeField] private Slider master;
         [SerializeField] private Slider effects;
         [SerializeField] private Slider ambience;
+        [SerializeField] private Slider ui;
 
         private const string Prefix = "ArenaSurvival.Engine.Lab9.Audio.";
         private bool dirty;
@@ -29,6 +30,12 @@ namespace ArenaSurvival.Lab9
             master.onValueChanged.AddListener(SetMaster);
             effects.onValueChanged.AddListener(SetEffects);
             ambience.onValueChanged.AddListener(SetAmbience);
+            if (ui != null)
+            {
+                Initialize(ui, "UiVolume");
+                ui.onValueChanged.AddListener(SetUi);
+            }
+            else Apply("UiVolume", Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "UiVolume", 0.8f)));
         }
 
         private void Initialize(Slider slider, string parameter)
@@ -41,6 +48,7 @@ namespace ArenaSurvival.Lab9
         private void SetMaster(float value) => Set("MasterVolume", value);
         private void SetEffects(float value) => Set("EffectsVolume", value);
         private void SetAmbience(float value) => Set("AmbienceVolume", value);
+        private void SetUi(float value) => Set("UiVolume", value);
 
         private void Set(string parameter, float value)
         {
@@ -74,6 +82,7 @@ namespace ArenaSurvival.Lab9
             if (master != null) master.onValueChanged.RemoveListener(SetMaster);
             if (effects != null) effects.onValueChanged.RemoveListener(SetEffects);
             if (ambience != null) ambience.onValueChanged.RemoveListener(SetAmbience);
+            if (ui != null) ui.onValueChanged.RemoveListener(SetUi);
             Save();
         }
     }

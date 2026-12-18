@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: WD_Lab9Shotgun
   m_EditorClassIdentifier: ArenaSurvival.Lab9::ArenaSurvival.Lab9.ArenaWeaponData
   displayName: Shotgun
+  weaponIcon: {fileID: 21300000, guid: b1ed29cadf488b94988fd26887f111ff, type: 3}
+  ammoIcon: {fileID: 21300000, guid: a4c49cd4ed170a747996527334e32495, type: 3}
   magazineSize: 6
   startingReserve: 12
   roundsPerMinute: 130

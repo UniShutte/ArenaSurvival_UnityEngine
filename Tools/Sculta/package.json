@@ -1,0 +1,10 @@
+{
+  "name": "arena-survival-art-tools",
+  "private": true,
+  "scripts": {
+    "sculta": "sculta"
+  },
+  "devDependencies": {
+    "sculta-3d": "0.4.7"
+  }
+}

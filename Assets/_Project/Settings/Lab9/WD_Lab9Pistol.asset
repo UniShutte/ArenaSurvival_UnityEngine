@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: WD_Lab9Pistol
   m_EditorClassIdentifier: ArenaSurvival.Lab9::ArenaSurvival.Lab9.ArenaWeaponData
   displayName: Pistol
+  weaponIcon: {fileID: 21300000, guid: 31c13f93c60bd1f4388a86d3883b4a22, type: 3}
+  ammoIcon: {fileID: 21300000, guid: 10ba31f2f7bdbbc4d962d87028295154, type: 3}
   magazineSize: 12
   startingReserve: 36
   roundsPerMinute: 130

@@ -192,7 +192,59 @@ namespace ArenaSurvival.Lab9.Tests
         }
 
         [UnityTest]
-        public IEnumerator EscapeOpensAndClosesPause()
+        public IEnumerator HudTracksDamageAndActiveSlot()
+        {
+            yield return SceneManager.LoadSceneAsync("Arena_02");
+            var round = Object.FindAnyObjectByType<ArenaRound>();
+            float deadline = Time.realtimeSinceStartup + 20f;
+            while (round.State == ArenaState.Preparing && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Assert.That(round.State, Is.EqualTo(ArenaState.Playing));
+
+            Transform canvas = GameObject.Find("Canvas_Lab9").transform;
+            var fill = canvas.Find("HealthCard/HealthTrack/HealthFill").GetComponent<Image>();
+            Assert.That(fill.fillAmount, Is.EqualTo(1f));
+            ArenaHealth health = round.Player.Health;
+            Assert.That(health.ApplyDamage(25), Is.True);
+            Assert.That(fill.fillAmount, Is.EqualTo((float)health.Current / health.Maximum).Within(0.001f));
+            Assert.That(fill.fillAmount, Is.LessThan(1f));
+
+            var weapon = canvas.Find("LoadoutCard/WeaponIcon").GetComponent<RawImage>();
+            var ammo = canvas.Find("LoadoutCard/AmmoIcon").GetComponent<Image>();
+            var select = typeof(ArenaWeapon).GetMethod("Select", BindingFlags.Instance | BindingFlags.NonPublic);
+            var cartridges = new System.Collections.Generic.HashSet<Sprite>();
+            bool hasGraphics = SystemInfo.graphicsDeviceType != UnityEngine.Rendering.GraphicsDeviceType.Null;
+            for (int slot = 0; slot < 3; slot++)
+            {
+                select.Invoke(round.Weapon, new object[] { slot });
+                Assert.That(weapon.texture, Is.Not.Null);
+                Assert.That(ammo.sprite, Is.Not.Null);
+                Assert.That(cartridges.Add(ammo.sprite), Is.True);
+                if (!hasGraphics) continue;
+
+                Assert.That(weapon.texture, Is.TypeOf<RenderTexture>());
+                var stage = GameObject.Find("HUD Weapon Preview Stage").transform;
+                var model = stage.Find(round.Weapon.ActiveModel.parent.name);
+                Assert.That(model, Is.Not.Null);
+                var expected = round.Weapon.ActiveModel.GetComponentsInChildren<MeshRenderer>();
+                var actual = model.GetComponentsInChildren<MeshRenderer>();
+                Assert.That(actual, Is.Not.Empty);
+                Assert.That(actual, Has.Length.EqualTo(expected.Length));
+                for (int i = 0; i < actual.Length; i++)
+                {
+                    Assert.That(actual[i].GetComponent<MeshFilter>().sharedMesh,
+                        Is.SameAs(expected[i].GetComponent<MeshFilter>().sharedMesh));
+                    Assert.That(actual[i].sharedMaterials, Is.EqualTo(expected[i].sharedMaterials));
+                }
+
+                Quaternion before = model.rotation;
+                yield return new WaitForSeconds(0.08f);
+                Assert.That(Quaternion.Angle(before, model.rotation), Is.GreaterThan(1f));
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator MOpensPauseAndEscapeClosesIt()
         {
             GameObject.Find("Canvas").transform.Find("StartButton").GetComponent<Button>().onClick.Invoke();
             float deadline = Time.realtimeSinceStartup + 20f;
@@ -207,7 +259,7 @@ namespace ArenaSurvival.Lab9.Tests
             if (!Application.isFocused) Assert.Ignore("Проверка клавиатуры требует фокуса приложения.");
 
             keyboard = InputSystem.AddDevice<Keyboard>();
-            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.Escape));
+            InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.M));
             yield return null;
             yield return null;
             Assert.That(round.State, Is.EqualTo(ArenaState.Paused));

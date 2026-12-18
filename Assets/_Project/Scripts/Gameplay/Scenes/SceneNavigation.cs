@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace ArenaSurvival.Gameplay.Scenes
@@ -9,7 +8,6 @@ namespace ArenaSurvival.Gameplay.Scenes
     {
         [SerializeField] private string menuScene = "MainMenu";
         [SerializeField] private string arenaScene = "Arena_02";
-        [SerializeField] private bool listenForMenuKey;
 
         private bool isLoading;
 
@@ -22,13 +20,6 @@ namespace ArenaSurvival.Gameplay.Scenes
             AudioListener.pause = false;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
-        }
-
-        private void Update()
-        {
-            if (!listenForMenuKey || gameObject.scene.name != arenaScene || !Application.isFocused) return;
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.mKey.wasPressedThisFrame) ReturnToMenu();
         }
 
         public void StartGame() => LoadScene(arenaScene);

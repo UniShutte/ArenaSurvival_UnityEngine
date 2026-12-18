@@ -6,6 +6,8 @@ namespace ArenaSurvival.Lab9
     public sealed class ArenaWeaponData : ScriptableObject
     {
         public string displayName = "Пистолет";
+        public Sprite weaponIcon;
+        public Sprite ammoIcon;
         [Min(1)] public int magazineSize = 12;
         [Min(0)] public int startingReserve = 36;
         [Min(1)] public float roundsPerMinute = 130f;

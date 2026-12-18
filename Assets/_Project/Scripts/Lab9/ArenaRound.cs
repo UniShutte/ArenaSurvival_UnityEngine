@@ -57,7 +57,8 @@ namespace ArenaSurvival.Lab9
         private void Update()
         {
             Keyboard keys = Keyboard.current;
-            if (!Application.isFocused || keys == null || !keys.escapeKey.wasPressedThisFrame) return;
+            if (!Application.isFocused || keys == null ||
+                (!keys.escapeKey.wasPressedThisFrame && !keys.mKey.wasPressedThisFrame)) return;
             if (State == ArenaState.Playing) SetState(ArenaState.Paused);
             else if (State == ArenaState.Paused) Resume();
         }

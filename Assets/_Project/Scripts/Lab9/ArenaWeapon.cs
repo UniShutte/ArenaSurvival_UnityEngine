@@ -32,7 +32,9 @@ namespace ArenaSurvival.Lab9
 
         public bool IsReady { get; private set; }
         public bool IsReloading { get; private set; }
-        public string WeaponName => IsReady ? Current.data.displayName : "-";
+        public ArenaWeaponData ActiveWeapon => IsReady ? Current.data : null;
+        public Transform ActiveModel => IsReady ? Current.view.transform.Find("AnimatedRoot") : null;
+        public string WeaponName => ActiveWeapon != null ? ActiveWeapon.displayName : "-";
         public int Loaded => IsReady ? Current.ammo.Loaded : 0;
         public int Reserve => IsReady ? Current.ammo.Reserve : 0;
         public event Action Changed;

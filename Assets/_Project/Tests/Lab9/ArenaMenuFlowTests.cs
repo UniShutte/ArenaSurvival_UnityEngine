@@ -135,6 +135,63 @@ namespace ArenaSurvival.Lab9.Tests
         }
 
         [UnityTest]
+        public IEnumerator WeaponClipsMoveOnlyTheVisualBranch()
+        {
+            yield return SceneManager.LoadSceneAsync("Arena_02");
+            yield return null;
+            ArenaPlayer player = Object.FindAnyObjectByType<ArenaPlayer>();
+            Assert.That(player, Is.Not.Null);
+
+            foreach (string name in new[] { "Pistol", "Rifle", "Shotgun" })
+            {
+                Transform view = player.transform.Find($"PlayerCamera/{name}View");
+                Assert.That(view, Is.Not.Null, name);
+                Transform model = view.Find("AnimatedRoot");
+                Transform muzzle = view.Find("Muzzle");
+                Assert.That(model, Is.Not.Null, name);
+                Assert.That(muzzle, Is.Not.Null, name);
+
+                Animator animator = view.GetComponent<Animator>();
+                Assert.That(animator, Is.Not.Null, name);
+                Assert.That(animator.runtimeAnimatorController, Is.Not.Null, name);
+                AnimationClip[] clips = animator.runtimeAnimatorController.animationClips;
+                Assert.That(clips, Has.Length.EqualTo(5), name);
+
+                Vector3 viewPosition = view.localPosition;
+                Quaternion viewRotation = view.localRotation;
+                Vector3 muzzlePosition = muzzle.position;
+                view.gameObject.SetActive(true);
+
+                foreach (string action in new[] { "Idle", "Aim", "Fire", "FireAim", "Reload" })
+                {
+                    string clipName = $"{name}_{action}";
+                    AnimationClip clip = System.Array.Find(clips, item => item.name == clipName);
+                    Assert.That(clip, Is.Not.Null, clipName);
+                    Assert.That(clip.events, Is.Empty, clipName);
+                    model.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                    clip.SampleAnimation(view.gameObject, clip.length * 0.5f);
+                    Assert.That(model.localPosition.sqrMagnitude > 0.000001f ||
+                        Quaternion.Angle(model.localRotation, Quaternion.identity) > 0.1f, Is.True, clipName);
+                    Assert.That(Vector3.Distance(view.localPosition, viewPosition), Is.LessThan(0.0001f), clipName);
+                    Assert.That(Quaternion.Angle(view.localRotation, viewRotation), Is.LessThan(0.1f), clipName);
+                    Assert.That(Vector3.Distance(muzzle.position, muzzlePosition), Is.LessThan(0.0001f), clipName);
+                    if (action == "Reload" && name != "Shotgun")
+                    {
+                        Transform magazine = model.Find(name == "Pistol"
+                            ? "Tactical Pistol/Magazine"
+                            : "Assault Rifle/Magazine.001");
+                        Assert.That(magazine, Is.Not.Null, clipName);
+                        Vector3 duringReload = magazine.localPosition;
+                        clip.SampleAnimation(view.gameObject, 0f);
+                        Assert.That(Vector3.Distance(magazine.localPosition, duringReload), Is.GreaterThan(0.01f), clipName);
+                    }
+                }
+
+                view.gameObject.SetActive(false);
+            }
+        }
+
+        [UnityTest]
         public IEnumerator EscapeOpensAndClosesPause()
         {
             GameObject.Find("Canvas").transform.Find("StartButton").GetComponent<Button>().onClick.Invoke();

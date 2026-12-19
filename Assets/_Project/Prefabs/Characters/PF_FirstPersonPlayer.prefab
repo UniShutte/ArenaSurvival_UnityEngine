@@ -154,6 +154,7 @@ GameObject:
   - component: {fileID: 8995495549378445188}
   - component: {fileID: 1215283554699821722}
   - component: {fileID: 3748230213305498688}
+  - component: {fileID: 3672445907576442910}
   m_Layer: 8
   m_Name: PF_FirstPersonPlayer
   m_TagString: Player
@@ -306,3 +307,35 @@ MonoBehaviour:
   m_EditorClassIdentifier: ArenaSurvival.Gameplay::ArenaSurvival.Gameplay.Interaction.AimSignalInteractor
   viewCamera: {fileID: 5669015048143493491}
   maxDistance: 8
+--- !u!114 &3672445907576442910
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6245289102481349171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cb4c4e785034faeb8880f8952b2fe63, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ArenaSurvival.Player.PlayerFootsteps
+  effects: {fileID: -5525288286683146314, guid: d98b5dc47bad40f40910df163f738c02, type: 2}
+  earth:
+  - {fileID: 8300000, guid: a6d61b7faf181a34c86aeef5eb0fa620, type: 3}
+  - {fileID: 8300000, guid: 400e72d9a3d1e5640aea9c96cbd6d402, type: 3}
+  - {fileID: 8300000, guid: 61563414488c16e44832488afac22e63, type: 3}
+  stone:
+  - {fileID: 8300000, guid: 223cb9f5139ebba4b85635e448d7e27b, type: 3}
+  - {fileID: 8300000, guid: 9cfb7a52cdbe65a46af4ae57e9a99683, type: 3}
+  - {fileID: 8300000, guid: 28e231d8aa9f4c44a9b63c383f707de5, type: 3}
+  stoneLayers:
+  - {fileID: 8574412962073106934, guid: daabe30404fadcf4d83d655e1b709cfb, type: 2}
+  - {fileID: 8574412962073106934, guid: 8ff6af639e8be33449798183d84d9f74, type: 2}
+  - {fileID: 8574412962073106934, guid: 1028dfbf91d269541933ace0f977efb0, type: 2}
+  - {fileID: 8574412962073106934, guid: 5571a0490e2e1a642b177253eeb4efc1, type: 2}
+  - {fileID: 8574412962073106934, guid: 12c8178f1206a4e4eb422de50f872ffd, type: 2}
+  - {fileID: 8574412962073106934, guid: 854afa89f06d62145bbd0f7caa27b9b6, type: 2}
+  - {fileID: 8574412962073106934, guid: 788b8a6d966fffe41bb75ffd7b6dbda7, type: 2}
+  - {fileID: 8574412962073106934, guid: 05158c11c62bcfb488714e4bb33fe005, type: 2}
+  - {fileID: 8574412962073106934, guid: 48148c4dc6cd0764caa786835a33bf84, type: 2}
+  - {fileID: 8574412962073106934, guid: b0e9003f180d2d542aea513aaab0b2a6, type: 2}

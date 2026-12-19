@@ -147,8 +147,8 @@ namespace ArenaSurvival.Lab9.Tests
                 Transform view = player.transform.Find($"PlayerCamera/{name}View");
                 Assert.That(view, Is.Not.Null, name);
                 Transform model = view.Find("AnimatedRoot");
-                Transform muzzle = view.Find("Muzzle");
                 Assert.That(model, Is.Not.Null, name);
+                Transform muzzle = model.Find("Muzzle");
                 Assert.That(muzzle, Is.Not.Null, name);
 
                 Animator animator = view.GetComponent<Animator>();
@@ -159,7 +159,7 @@ namespace ArenaSurvival.Lab9.Tests
 
                 Vector3 viewPosition = view.localPosition;
                 Quaternion viewRotation = view.localRotation;
-                Vector3 muzzlePosition = muzzle.position;
+                Vector3 muzzlePosition = muzzle.localPosition;
                 view.gameObject.SetActive(true);
 
                 foreach (string action in new[] { "Idle", "Aim", "Fire", "FireAim", "Reload" })
@@ -168,13 +168,17 @@ namespace ArenaSurvival.Lab9.Tests
                     AnimationClip clip = System.Array.Find(clips, item => item.name == clipName);
                     Assert.That(clip, Is.Not.Null, clipName);
                     Assert.That(clip.events, Is.Empty, clipName);
-                    model.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                    bool pistolAim = clipName == "Pistol_Aim";
+                    model.SetLocalPositionAndRotation(Vector3.zero,
+                        pistolAim ? Quaternion.Euler(-9f, 0f, 4f) : Quaternion.identity);
                     clip.SampleAnimation(view.gameObject, clip.length * 0.5f);
+                    if (pistolAim)
+                        Assert.That(Quaternion.Angle(model.localRotation, Quaternion.identity), Is.LessThan(0.1f), clipName);
                     Assert.That(model.localPosition.sqrMagnitude > 0.000001f ||
                         Quaternion.Angle(model.localRotation, Quaternion.identity) > 0.1f, Is.True, clipName);
                     Assert.That(Vector3.Distance(view.localPosition, viewPosition), Is.LessThan(0.0001f), clipName);
                     Assert.That(Quaternion.Angle(view.localRotation, viewRotation), Is.LessThan(0.1f), clipName);
-                    Assert.That(Vector3.Distance(muzzle.position, muzzlePosition), Is.LessThan(0.0001f), clipName);
+                    Assert.That(Vector3.Distance(muzzle.localPosition, muzzlePosition), Is.LessThan(0.0001f), clipName);
                     if (action == "Reload" && name != "Shotgun")
                     {
                         Transform magazine = model.Find(name == "Pistol"

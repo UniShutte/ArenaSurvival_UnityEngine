@@ -133,7 +133,7 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 0.9137255, b: 0.4509804, a: 0.9411765}
+      key0: {r: 1, g: 0.6084522, b: 0.009433806, a: 0.9411765}
       key1: {r: 1, g: 0.78431374, b: 0.21960784, a: 0}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
@@ -158,7 +158,7 @@ LineRenderer:
       atime6: 0
       atime7: 0
       m_Mode: 0
-      m_ColorSpace: -1
+      m_ColorSpace: 0
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     numCornerVertices: 0
